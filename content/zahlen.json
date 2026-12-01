@@ -1,5 +1,5 @@
 {
-  "auftraege": 831,
+  "auftraege": 862,
   "basis": "https://jenslaufer.com/otto/",
   "buero": {
     "auszuege": 26,
@@ -16,34 +16,34 @@
     "reihe_seit": 2020,
     "snapshots": 167
   },
-  "codezeilen": 60323,
-  "commits_assistant": 9136,
-  "cpu": "AMD Ryzen 5 3500U",
+  "codezeilen": 61919,
+  "commits_assistant": 10239,
+  "cpu": "AMD Ryzen 7 6800H",
   "fingrab": {
     "dateien": 8,
     "datum": "2026-08-19",
     "minus": 144,
     "plus": 674,
     "uhrzeit": "03:26",
-    "version": "2.0.10"
+    "version": "2.1.0"
   },
-  "kerne": 8,
-  "koautor_commits": 3473,
-  "koautor_repos": 83,
+  "kerne": 16,
+  "koautor_commits": 4070,
+  "koautor_repos": 99,
   "konditionen": {
     "einsatzort": "nur remote",
     "remote": "100 %",
     "verfuegbar": "ab 10.10.2026"
   },
-  "nachrichten": 3675,
-  "pr_repos": 48,
-  "prs": 1505,
+  "nachrichten": 4110,
+  "pr_repos": 61,
+  "prs": 1924,
   "pruefung": {
-    "mit_test": 72,
-    "pruefungen": 84,
+    "mit_test": 73,
+    "pruefungen": 86,
     "unbekannt": 63
   },
-  "ram_gb": 12,
+  "ram_gb": 30,
   "reise": {
     "gemessen": 108,
     "juengste_minuten": 7,
@@ -51,18 +51,18 @@
     "schnellste_minuten": 4
   },
   "schwarm": {
-    "fertig": 749,
+    "fertig": 779,
     "spitze_stunde": 8,
-    "stunden_ab_drei": 47,
-    "tage": 162
+    "stunden_ab_drei": 48,
+    "tage": 173
   },
-  "sitzungen": 3323,
-  "skills": 64,
-  "stand": "2026-11-01",
+  "sitzungen": 3828,
+  "skills": 65,
+  "stand": "2026-12-01",
   "start": "2026-03-20",
-  "tage": 226,
-  "testfunktionen": 1208,
-  "units": 20,
+  "tage": 256,
+  "testfunktionen": 1246,
+  "units": 25,
   "weckzeiten_werktag": [
     1,
     2,
@@ -80,5 +80,5 @@
     13,
     17
   ],
-  "werkzeuge": 212
+  "werkzeuge": 218
 }
