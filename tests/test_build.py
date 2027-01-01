@@ -364,10 +364,14 @@ class TestKonditionen(unittest.TestCase):
         self.assertEqual(k["remote"], "100 %")
         self.assertEqual(k["einsatzort"], "nur remote")
 
-    def test_verfuegbarkeit_von_jens_sticht_den_lebenslauf(self):
-        # Jens 08.10. (#441): auf dieser Seite „ab 10.10.2026".
+    def test_verfuegbarkeit_kommt_aus_dem_lebenslauf(self):
+        # „ab 10.10.2026" (#441) ist vorbei; seitdem gilt wieder der Lebenslauf.
         with self.datei(self.CSV):
-            self.assertEqual(build._lies_konditionen()["verfuegbar"], "ab 10.10.2026")
+            self.assertEqual(build._lies_konditionen()["verfuegbar"], "ab sofort")
+
+    def test_ab_sofort_wird_uebersetzt(self):
+        zeilen = dict(build._konditionen_en({"verfuegbar": "ab sofort"}))
+        self.assertEqual(zeilen["Available"], "immediately")
 
     def test_fehlende_datei_gibt_None_statt_erfundener_werte(self):
         alt = build.KONDITIONEN
@@ -392,7 +396,7 @@ class TestKonditionen(unittest.TestCase):
         self.assertNotIn("Stundensatz", build._buchen_abschnitt(k))
 
     def test_englisch_uebersetzt_ort_und_datum(self):
-        with self.datei(self.CSV):
+        with self.datei(self.CSV.replace("ab sofort", "ab 10.10.2026")):
             zeilen = dict(build._konditionen_en(build._lies_konditionen()))
         self.assertEqual(zeilen["Available"], "from 10 October 2026")
         self.assertEqual(zeilen["Based"], "remote only")

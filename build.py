@@ -129,8 +129,6 @@ REISE_SEITE_EN = "https://jenslaufer.com/malaysia/en/"
 KONDITIONEN = Path(
     os.environ.get("OTTO_KONDITIONEN", REPOS / "cv" / "data" / "konditionen.csv")
 )
-# Jens 08.10.2026 (#441) fuer diese Seite; der Lebenslauf sagt „ab sofort".
-VERFUEGBAR = "ab 10.10.2026"
 # Jens 08.10.2026: „es gibt keinen generellen Stundensatz. Das haengt immer vom
 # Projekt ab." Der Satz im Lebenslauf gilt nur ueber Vermittler.
 SATZ = ("nach Projekt", "per project")
@@ -995,7 +993,7 @@ def _lies_konditionen() -> dict | None:
         name, _, wert = zeile.partition(",")
         felder[name.strip()] = wert.strip()
     return {
-        "verfuegbar": VERFUEGBAR or felder.get("Verfügbarkeit", ""),
+        "verfuegbar": felder.get("Verfügbarkeit", ""),
         "remote": felder.get("Anteil Remote", ""),
         "einsatzort": felder.get("Einsatzort", ""),
     }
@@ -1017,6 +1015,8 @@ def _konditionen_en(konditionen: dict) -> list[tuple[str, str]]:
         if treffer:
             tag, monat, jahr = treffer.groups()
             verfuegbar = f"from {int(tag)} {MONATE_EN[int(monat) - 1]} {jahr}"
+        elif verfuegbar.strip() == "ab sofort":
+            verfuegbar = "immediately"
         zeilen.append(("Available", verfuegbar))
 
     zeilen.append(("Rate", SATZ[1]))
